@@ -19,6 +19,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
+var GroupName = os.Getenv("GROUP_NAME")
 
 func main() {
 	if GroupName == "" {
@@ -30,9 +31,6 @@ func main() {
 	)
 }
 
-
-var GroupName = os.Getenv("GROUP_NAME")
-
 type mijnhostDNSProviderSolver struct {
 	client *kubernetes.Clientset
 }
@@ -40,7 +38,6 @@ type mijnhostDNSProviderSolver struct {
 type Config struct {
 	ApplicationSecretRef corev1.SecretKeySelector `json:"applicationSecretRef"`
 }
-
 
 type DNSPayload struct {
         Record struct {
@@ -50,7 +47,6 @@ type DNSPayload struct {
                 TTL   int    `json:"ttl"`
         } `json:"record"`
 }
-
 
 func (c *mijnhostDNSProviderSolver) Name() string {
 	return "mijnhost"
