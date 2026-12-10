@@ -11,7 +11,7 @@ import (
 	"github.com/cert-manager/cert-manager/pkg/acme/webhook/apis/acme/v1alpha1"
 	"github.com/cert-manager/cert-manager/pkg/acme/webhook/cmd"
 
-        "k8s.io/client-go/rest"
+  "k8s.io/client-go/rest"
 	"k8s.io/client-go/kubernetes"
 	corev1 "k8s.io/api/core/v1"
 	extapi "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
@@ -130,13 +130,12 @@ func (c *mijnhostDNSProviderSolver) CleanUp(ch *v1alpha1.ChallengeRequest) error
 	domainName := ch.ResolvedZone[:len(ch.ResolvedZone)-1]
 
         url := "https://mijn.host/api/v2/domains/"+domainName+"/dns"
-        method := "PATCH"
+        method := "DELETE"
 
         payload := DNSPayload{}
         payload.Record.Type = "TXT"
         payload.Record.Name = ch.ResolvedFQDN
-        payload.Record.Value = nil
-        payload.Record.TTL = 300
+        payload.Record.Value = &ch.Key
 
         jsonData, err := json.Marshal(payload)
         if err != nil {
